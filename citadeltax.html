@@ -383,10 +383,19 @@
     </div>
 
     <!-- Auth Feedback Overlay -->
-    <div class="auth-feedback" id="authFeedback" style="display: none;">
+    <!-- <div class="auth-feedback" id="authFeedback" style="display: none;">
         <div class="feedback-content">
             <div class="feedback-icon fas fa-check-circle success" id="feedbackIcon"></div>
             <h3 id="feedbackMessage">Transfer of €5,000.00 is pending and will complete in 10 seconds.</h3>
+            <button class="btn btn-primary" style="margin-top: 20px;" onclick="hideAuthFeedback()"
+                fdprocessedid="pm7yr9">Continue</button>
+        </div>
+    </div> -->
+    <!-- Auth Feedback Overlay -->
+    <div class="auth-feedback" id="authFeedback" style="display: none;">
+        <div class="feedback-content">
+            <div class="feedback-icon fas fa-check-circle success" id="feedbackIcon"></div>
+            <h3 id="feedbackMessage">Transfer of €5,000.00 failed to complete.</h3>
             <button class="btn btn-primary" style="margin-top: 20px;" onclick="hideAuthFeedback()"
                 fdprocessedid="pm7yr9">Continue</button>
         </div>
@@ -1735,7 +1744,7 @@
                 description: `Transfer to ${toAccount}`,
                 amount: -amount,
                 category: 'Transfer',
-                status: 'pending',
+                status: 'failed',
                 details: {
                     fromAccount: fromAccount,
                     toAccount: toAccount,
