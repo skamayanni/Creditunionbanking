@@ -701,6 +701,10 @@
             font-weight: 600;
         }
 
+        .status-failed {
+            background: #FFF3E0;
+            color: rgb(156, 28, 28);
+        }
         .status-pending {
             background: #FFF3E0;
             color: #E65100;
