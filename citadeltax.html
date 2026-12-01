@@ -401,6 +401,23 @@
         </div>
     </div>
 
+    <!-- Pending Transaction Overlay -->
+    <div class="pending-overlay" id="pendingOverlay" style="display: none;">
+        <div class="pending-content">
+            <button class="close-pending" onclick="closePendingOverlay()">×</button>
+            <!-- <img src="" alt="Profile"
+                class="pending-photo"> -->
+            <div class="pending-title"> <strong>Important Account Notice !</strong> </div>
+            <div class="pending-message">
+                Dear <span id="pendingUserName">Kevin Michael Costner</span>,<br>
+                We've temporarily limited certain account features to help protect your account. <br>Transfers and
+                payments
+                have been temporarily disabled.
+                <br>Please Contact Support to review your account status.<br>
+            </div>
+            <button class="btn btn-primary" onclick="closePendingOverlay()">Understand</button>
+        </div>
+    </div>
 
     <!-- Login/Signup Page -->
     <div id="authPage" class="auth-container" style="display: none;">
@@ -1259,8 +1276,9 @@
                         </div>
                     </div>
                     <div>
-                        <button  class="btn btn-primary disabled" >Transfer Money</button>
-                    </div>
+                    <button class="btn" onclick="showPendingOverlay()" fdprocessedid="pktdz9">Account
+                        Status</button>
+                </div>
                 </div>
 
                 <div class="alert-banner">
