@@ -401,23 +401,6 @@
         </div>
     </div>
 
-    <!-- Pending Transaction Overlay -->
-    <div class="pending-overlay" id="pendingOverlay" style="display: none;">
-        <div class="pending-content">
-            <button class="close-pending" onclick="closePendingOverlay()">×</button>
-            <!-- <img src="" alt="Profile"
-                class="pending-photo"> -->
-            <div class="pending-title"> <strong>Important Account Notice !</strong> </div>
-            <div class="pending-message">
-                Dear <span id="pendingUserName">Kevin Michael Costner</span>,<br>
-                We've temporarily limited certain account features to help protect your account. <br>Transfers and
-                payments
-                have been temporarily disabled.
-                <br>Please Contact Support to review your account status.<br>
-            </div>
-            <button class="btn btn-primary" onclick="closePendingOverlay()">Understand</button>
-        </div>
-    </div>
 
     <!-- Login/Signup Page -->
     <div id="authPage" class="auth-container" style="display: none;">
@@ -654,11 +637,47 @@
                         <p>Here's your financial summary for today, 9/9/2025</p>
                     </div>
                 </div>
-                <div>
-                    <button class="btn btn-primary" onclick="showModal('transferModal')" fdprocessedid="05cr0s">Transfer
-                        Money</button>
+                <div class="locked-button-wrapper">
+                    <span class="lock-icon">
+                        <i class="fas fa-lock"></i>
+                    </span>
+
+                    <button class="btn btn-primary locked-transfer" disabled>
+                        Transfer Money
+                    </button>
                 </div>
-                
+
+                <style>
+                    .locked-button-wrapper {
+                        position: relative;
+                        display: inline-block;
+                    }
+
+                    .lock-icon {
+                        position: absolute;
+                        top: -12px;
+                        right: -8px;
+                        z-index: 5;
+                        background: #dc3545;
+                        color: #fff;
+                        width: 27px;
+                        height: 27px;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 12px;
+                        border: 2px solid #fff;
+                        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+                    }
+
+                    .locked-transfer {
+                        opacity: 0.65;
+                        cursor: not-allowed !important;
+                        filter: grayscale(35%);
+                    }
+                </style>
+
             </div>
 
             <div class="alert-banner">
@@ -1275,10 +1294,47 @@
                             <p>Here's your financial summary for today, ${new Date().toLocaleDateString()}</p>
                         </div>
                     </div>
-                    <div>
-                    <button class="btn" onclick="showPendingOverlay()" fdprocessedid="pktdz9">Account
-                        Status</button>
-                </div>
+                    <div class="locked-button-wrapper">
+                      <span class="lock-icon">
+                         <i class="fas fa-lock"></i>
+                      </span>
+
+                        <button class="btn btn-primary locked-transfer" disabled>
+                           Transfer Money
+                        </button>
+                    </div>
+
+                    <style>
+                    .locked-button-wrapper {
+                        position: relative;
+                        display: inline-block;
+                    }
+
+                    .lock-icon {
+                        position: absolute;
+                        top: -12px;
+                        right: -8px;
+                        z-index: 5;
+                        background: #dc3545;
+                        color: #fff;
+                        width: 27px;
+                        height: 27px;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 12px;
+                        border: 2px solid #fff;
+                        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+                    }
+
+                    .locked-transfer {
+                        opacity: 0.65;
+                        cursor: not-allowed !important;
+                        filter: grayscale(35%);
+                    }
+                </style>
+                    
                 </div>
 
                 <div class="alert-banner">
